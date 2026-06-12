@@ -1,0 +1,38 @@
+from rest_framework import status
+from rest_framework.views import APIView
+from rest_framework.response import Response
+from rest_framework_simplejwt.tokens import RefreshToken
+from django.conf import settings
+
+
+class RefreshTokenView(APIView):
+    def post(self, request, *args, **kwargs):
+        try:
+            refresh_token = request.COOKIES.get('refresh_token') or request.data.get('refresh')
+            if not refresh_token:
+                return Response({'result': 'refresh token 不存在'}, status=401)
+            
+            refresh = RefreshToken(refresh_token)
+            
+            if settings.SIMPLE_JWT.get('ROTATE_REFRESH_TOKENS', False):
+                refresh.set_jti()
+                response = Response({
+                    'result': 'success',
+                    'access': str(refresh.access_token),
+                })
+                response.set_cookie(
+                    key='refresh_token',
+                    value=str(refresh),
+                    httponly=True,
+                    samesite='Lax',
+                    secure=True,
+                    max_age=86400 * 7,
+                )
+                return response
+            
+            return Response({
+                'result': 'success',
+                'access': str(refresh.access_token),
+            })
+        except Exception as e:
+            return Response({'result': 'token 无效或已过期'}, status=401)

@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python manage.py makemigrations web)",
+      "Bash(python manage.py migrate web)",
+      "Bash(python -c \"from web.views.learning.create_plan import CreatePlanView; from web.views.learning.plan_views import GetPlansView, GetPlanView, UpdateTaskView; from web.models.learning import LearningPlan, LearningTask; print\\('All imports OK'\\)\")",
+      "Bash(python -c \"import os; os.environ['DJANGO_SETTINGS_MODULE']='backend.settings'; import django; django.setup\\(\\); from web.views.learning.create_plan import CreatePlanView; from web.views.learning.plan_views import GetPlansView, GetPlanView, UpdateTaskView; from web.models.learning import LearningPlan, LearningTask; print\\('All imports OK'\\)\")",
+      "Bash(python -c \"import os; os.environ['DJANGO_SETTINGS_MODULE']='backend.settings'; import django; django.setup\\(\\); from django.urls import get_resolver; resolver = get_resolver\\(\\); patterns = [p.pattern._route for p in resolver.url_patterns if hasattr\\(p.pattern, '_route'\\)];_=[print\\(p\\) for p in patterns if 'learning' in p]\")",
+      "Bash(python manage.py check --deploy)",
+      "Bash(python manage.py showmigrations web)",
+      "Bash(python -c ' *)",
+      "Bash(python -X utf8 -c ' *)",
+      "Bash(pip show *)",
+      "Bash(python -c \"import sys; print\\(sys.executable\\)\")",
+      "Bash(pip list *)",
+      "Bash(python -m pip list)"
+    ]
+  }
+}
